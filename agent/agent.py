@@ -154,59 +154,51 @@ class HireScreenAgent:
         for _ in range(MAX_ITERATIONS):
             iterations += 1
             reply = self._call_model(messages)
-            messages.append(reply)  # model's message (text and/or tool calls)
+            messages.append(reply["message"])  # model's message
 
             tool_calls = reply.get("tool_calls") or []
             if not tool_calls:
-                # No more tool calls -> this is the final answer.
+                # Plain-text final answer.
+                content = reply.get("content", "").strip()
+                # If the model accidentally returned raw JSON tool-call text,
+                # do one final tools-free call to get a readable answer.
+                if self._looks_like_raw_tool_call(content):
+                    return {
+                        "answer": self._final_plain_text(messages),
+                        "actions": list(ACTION_LOG),
+                        "iterations": iterations,
+                        "used_mock": self.use_mock,
+                    }
                 return {
-                    "answer": reply.get("content", "").strip(),
+                    "answer": content,
                     "actions": list(ACTION_LOG),
                     "iterations": iterations,
                     "used_mock": self.use_mock,
                 }
 
-            # Execute every tool call the model asked for.
+            # Execute tool calls, guarding against duplicates.
             for call in tool_calls:
-                name = call.get("function", {}).get("name") if isinstance(call, dict) else None
-                arguments = (
-                    call.get("function", {}) or {}
-                ).get("arguments", {})
-                if isinstance(arguments, str):
-                    import json as _json
-                    try:
-                        arguments = _json.loads(arguments)
-                    except Exception:
-                        arguments = {}
+                name = call["function"]["name"]
+                arguments = call["function"]["arguments"]
                 key = (name, json.dumps(arguments, sort_keys=True))
 
                 if key in seen_calls:
-                    # Duplicate read-only tool call: do not run it again.
-                    # Tell the model it already has the result and should answer.
-                    messages.append(
-                        {
-                            "role": "tool",
-                            "content": ("Already retrieved above. Please proceed to "
-                                        "answer the user's request based on the "
-                                        "information you already have."),
-                        }
-                    )
-                    continue
+                    # Duplicate call: stop tools, force plain-text answer.
+                    return {
+                        "answer": self._final_plain_text(messages),
+                        "actions": list(ACTION_LOG),
+                        "iterations": iterations,
+                        "used_mock": self.use_mock,
+                        "truncated": True,
+                    }
 
                 seen_calls.add(key)
                 result = self._execute_tool(call)
-                messages.append(
-                    {
-                        "role": "tool",
-                        "content": result,
-                    }
-                )
+                messages.append({"role": "tool", "content": str(result)})
 
         # Max iterations reached without a final text answer.
         return {
-            "answer": ("I wasn't able to complete the task within "
-                       f"{MAX_ITERATIONS} tool-calling rounds. "
-                       "Here is what I found so far based on the tools I ran."),
+            "answer": self._final_plain_text(messages),
             "actions": list(ACTION_LOG),
             "iterations": iterations,
             "used_mock": self.use_mock,
@@ -240,11 +232,20 @@ class HireScreenAgent:
         return calls
 
     def _call_model(self, messages: list) -> dict:
-        """Call the model and return a normalized dict:
-            {"content": str, "tool_calls": [{"function": {"name":..., "arguments": {...}}}]}
+        """Call Ollama and return a normalized dict:
+            {
+                "message": {"role": "assistant", "content": ..., "tool_calls": [...]},
+                "content": ...,
+                "tool_calls": [...],
+            }
         """
         if self.use_mock:
-            return self._mock_reply(messages)
+            mock = self._mock_reply(messages)
+            return {
+                "message": mock,
+                "content": mock.get("content", ""),
+                "tool_calls": mock.get("tool_calls") or [],
+            }
         try:
             client = ollama.Client(host=OLLAMA_HOST)
             response = client.chat(
@@ -253,27 +254,12 @@ class HireScreenAgent:
                 tools=TOOL_DEFINITIONS,
                 options={"temperature": 0},
             )
-            # response is a pydantic ChatResponse object; normalize to a dict.
             msg = response.message
             tool_calls = self._normalize_tool_calls(getattr(msg, "tool_calls", None) or [])
             content = msg.content or ""
-
-            # If the model returned no structured tool_calls but the text looks
-            # like a raw/broken JSON tool call, try to recover it. If recovery
-            # fails, retry once with a reminder to use the tool_calls interface.
-            if not tool_calls and content.strip():
-                recovered = self._parse_raw_tool_call(content)
-                if recovered:
-                    return {
-                        "role": "assistant",
-                        "content": "",
-                        "tool_calls": [recovered],
-                    }
-                # Retry once with a reminder to emit proper tool calls.
-                return self._retry_with_reminder(messages, content)
-
+            message = {"role": "assistant", "content": content, "tool_calls": tool_calls}
             return {
-                "role": "assistant",
+                "message": message,
                 "content": content,
                 "tool_calls": tool_calls,
             }
@@ -283,84 +269,29 @@ class HireScreenAgent:
             self.use_mock = True
             return self._mock_reply(messages)
 
-    def _parse_raw_tool_call(self, content: str) -> dict | None:
-        """Try to recover a tool call from plain-text model output.
-
-        Small local models sometimes emit raw JSON like
-        `{"name":"read_cv","parameters":{"cv_id":"cv_01"}}` instead of using the
-        proper tool_calls field. If we can parse it, return a normalized
-        tool-call dict; otherwise return None so the caller can retry.
-        """
-        import json as _json
-
-        text = content.strip()
-        # Quick heuristic: must look like a JSON object with a "name" key.
-        if not (text.startswith("{") and text.endswith("}")):
-            return None
-        if '"name"' not in text:
-            return None
-        try:
-            obj = _json.loads(text)
-        except Exception:
-            # Try a lenient repair: fix common single-quote / trailing-comma issues.
-            repaired = text.replace("'", '"')
-            try:
-                obj = _json.loads(repaired)
-            except Exception:
-                return None
-        name = obj.get("name")
-        if not name:
-            return None
-        args = obj.get("parameters") or obj.get("arguments") or {}
-        if not isinstance(args, dict):
-            args = {}
-        return {
-            "function": {
-                "name": name,
-                "arguments": args,
-            }
-        }
-
-    def _retry_with_reminder(self, messages: list, original_content: str) -> dict:
-        """Retry once, telling the model to emit a proper tool call."""
-        reminder = (
-            "You previously returned raw JSON text instead of a proper tool call. "
-            "Please call the appropriate tool using the tool_calls interface. "
-            f"Your previous output was: {original_content[:200]}"
-        )
-        retry_messages = list(messages)
-        retry_messages.append(
-            {"role": "user", "content": reminder}
-        )
+    def _final_plain_text(self, messages: list) -> str:
+        """One final Ollama call WITHOUT tools= to force a plain-text answer."""
         try:
             client = ollama.Client(host=OLLAMA_HOST)
+            # Add a strong user reminder so the model answers in plain text,
+            # without making any tool calls.
+            final_messages = list(messages) + [
+                {"role": "user", "content": "Do NOT call any tools. Answer in plain text only, based on the information you already have from the previous tool results."}
+            ]
             response = client.chat(
                 model=self.model,
-                messages=retry_messages,
-                tools=TOOL_DEFINITIONS,
+                messages=final_messages,
                 options={"temperature": 0},
             )
-            msg = response.message
-            tool_calls = self._normalize_tool_calls(getattr(msg, "tool_calls", None) or [])
-            content = msg.content or ""
-            if not tool_calls and content.strip():
-                recovered = self._parse_raw_tool_call(content)
-                if recovered:
-                    return {
-                        "role": "assistant",
-                        "content": "",
-                        "tool_calls": [recovered],
-                    }
-            return {
-                "role": "assistant",
-                "content": content,
-                "tool_calls": tool_calls,
-            }
+            return (response.message.content or "").strip()
         except Exception as exc:
-            print(f"[HireScreen] Retry Ollama call failed ({exc}); switching to mock mode.",
+            print(f"[HireScreen] Final plain-text call failed ({exc}); using empty answer.",
                   file=sys.stderr)
-            self.use_mock = True
-            return self._mock_reply(messages)
+            return ""
+
+    def _looks_like_raw_tool_call(self, text: str) -> bool:
+        """Return True if text looks like it contains a raw JSON tool call `{"name": ...}`."""
+        return '{"name"' in text
 
     def _execute_tool(self, call: dict) -> str:
         """Run one tool call requested by the model and return its text result."""
@@ -372,9 +303,8 @@ class HireScreenAgent:
         else:
             arguments = (call.get("function", {}) or {}).get("arguments", {})
         if isinstance(arguments, str):
-            import json as _json
             try:
-                arguments = _json.loads(arguments)
+                arguments = json.loads(arguments)
             except Exception:
                 arguments = {}
 
