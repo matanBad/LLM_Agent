@@ -81,13 +81,13 @@ The agent talks to a **local** Ollama server. Download Ollama from
 https://ollama.com, install it, then pull a model (one command):
 
 ```powershell
-ollama pull llama3.2
+ollama pull llama3.1:8b
 ollama serve        # in one terminal (leaves it running)
 ```
 
-The agent defaults to model `llama3.2`. Override with:
+The agent defaults to model `llama3.1:8b`. Override with:
 ```powershell
-$env:HIRESCREEN_MODEL="llama3.2"
+$env:HIRESCREEN_MODEL="llama3.1:8b"
 ```
 
 > If Ollama is not running, the agent automatically falls back to a small
@@ -141,7 +141,7 @@ Try: `List all CVs`, `Read cv_03.txt`, `Search CVs containing AWS`,
 
 ## Model used
 
-Default Ollama model: **`llama3.2`** (configurable via `HIRESCREEN_MODEL`).
+Default Ollama model: **`llama3.1:8b`** (configurable via `HIRESCREEN_MODEL`).
 The agent uses the official `ollama` Python package with native tool calling.
 If Ollama is unavailable, deterministic mock mode is used automatically.
 

@@ -10,7 +10,7 @@ Run:
     # then open http://localhost:5000
 
 Environment:
-    HIRESCREEN_MODEL   Ollama model name (default: llama3.2)
+    HIRESCREEN_MODEL   Ollama model name (default: llama3.1:8b)
     HIRESCREEN_MOCK=1  force deterministic mock mode (no Ollama needed)
 """
 

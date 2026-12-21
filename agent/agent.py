@@ -55,7 +55,7 @@ from tools import (  # noqa: E402
     set_score,
 )
 
-DEFAULT_MODEL = os.environ.get("HIRESCREEN_MODEL", "llama3.2")
+DEFAULT_MODEL = os.environ.get("HIRESCREEN_MODEL", "llama3.1:8b")
 MAX_ITERATIONS = 8
 OLLAMA_HOST = os.environ.get("OLLAMA_HOST", "http://localhost:11434")
 
@@ -576,7 +576,7 @@ def _ollama_is_reachable() -> bool:
 def _resolve_model() -> str:
     """Pick a model to use with Ollama, with zero config required.
 
-    Prefers DEFAULT_MODEL (env HIRESCREEN_MODEL or 'llama3.2'). If that model
+    Prefers DEFAULT_MODEL (env HIRESCREEN_MODEL or 'llama3.1:8b'). If that model
     is not installed in Ollama, falls back to the first installed model.
     If Ollama is not running, returns DEFAULT_MODEL (mock mode will be used).
     You never need to set HIRESCREEN_MODEL or edit any file.
