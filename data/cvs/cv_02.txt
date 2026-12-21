@@ -1,0 +1,27 @@
+CV - David Kim
+Backend Developer
+
+Contact: david.kim@example.com | (555) 0102 | linkedin.com/in/davidkim
+
+Summary
+Backend developer with 4 years of experience in Node.js and Express, building
+scalable APIs and working with relational and NoSQL databases.
+
+Experience
+Backend Developer, CloudNode Ltd. (2021 - Present)
+- Node.js and Express REST APIs.
+- PostgreSQL and MongoDB data modeling.
+- AWS Lambda and API Gateway for serverless functions.
+- Docker containers for local development and CI.
+
+Junior Backend Developer, StartUp XYZ (2019 - 2021)
+- Express.js API endpoints.
+- MySQL database administration.
+
+Education
+B.Sc. Software Engineering, Tech Institute (2019)
+
+Skills
+Node.js, Express, PostgreSQL, MongoDB, MySQL, AWS, Docker, Git, REST API
+
+This is a synthetic CV for a university project. No real person is referenced.

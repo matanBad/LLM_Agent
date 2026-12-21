@@ -1,0 +1,25 @@
+CV - Alex Rivera
+Backend Developer
+
+Contact: alex.rivera@example.com | (555) 0114 | linkedin.com/in/alexr
+
+Summary
+Backend developer with 3 years of experience in Python, Flask, SQL, and Docker.
+Comfortable building small to medium APIs.
+
+Experience
+Backend Developer, StartApp (2021 - Present)
+- Python and Flask REST APIs.
+- PostgreSQL and MySQL.
+- Docker containers.
+
+Junior Developer, TinyCode (2020 - 2021)
+- Python scripting and Flask endpoints.
+
+Education
+B.Sc. Computer Science, State College (2020)
+
+Skills
+Python, Flask, PostgreSQL, MySQL, Docker, Git, SQL
+
+This is a synthetic CV for a university project. No real person is referenced.

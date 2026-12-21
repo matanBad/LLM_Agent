@@ -1,0 +1,26 @@
+CV - James Smith
+Backend Developer (.NET)
+
+Contact: james.smith@example.com | (555) 0110 | linkedin.com/in/jamessmith
+
+Summary
+Backend developer with 6 years of experience in C# and .NET, Azure, and SQL
+Server. Strong enterprise background but not in the Python/Node stack.
+
+Experience
+Senior .NET Developer, EnterpriseSoft (2018 - Present)
+- C# and .NET Core Web APIs.
+- SQL Server and Azure SQL.
+- Azure App Service and CI/CD.
+
+.NET Developer, BizSystems (2014 - 2018)
+- ASP.NET MVC applications.
+- SQL Server administration.
+
+Education
+B.Sc. Computer Science, State University (2014)
+
+Skills
+C#, .NET, .NET Core, ASP.NET, SQL Server, Azure, Git, REST API
+
+This is a synthetic CV for a university project. No real person is referenced.

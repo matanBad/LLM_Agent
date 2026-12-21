@@ -1,0 +1,28 @@
+CV - Ben Okafor
+Backend Developer
+
+Contact: ben.okafur@example.com | (555) 0103 | linkedin.com/in/benokafor
+
+Summary
+Backend developer with 6 years of experience in Node.js, Express, and AWS.
+Experienced in designing high-throughput APIs and event-driven architectures.
+
+Experience
+Senior Backend Engineer, ScaleUp Systems (2020 - Present)
+- Node.js and Express microservices.
+- PostgreSQL and Redis.
+- AWS (EC2, SQS, SNS, CloudWatch).
+- Docker and Kubernetes for container orchestration.
+- CI/CD pipelines with Jenkins and GitHub Actions.
+
+Backend Developer, DataFlow Inc. (2017 - 2020)
+- Express.js APIs.
+- PostgreSQL database administration.
+
+Education
+M.Sc. Computer Science, National University (2017)
+
+Skills
+Node.js, Express, PostgreSQL, Redis, AWS, Docker, Kubernetes, Git, REST API, CI/CD
+
+This is a synthetic CV for a university project. No real person is referenced.

@@ -1,0 +1,26 @@
+CV - Hassan Ali
+Backend Developer (Java)
+
+Contact: hassan.ali@example.com | (555) 0115 | linkedin.com/in/hassanali
+
+Summary
+Backend developer with 8 years of experience in Java and Spring Boot, enterprise
+systems and SQL Server.
+
+Experience
+Senior Java Developer, BigEnterprise (2016 - Present)
+- Java and Spring Boot enterprise services.
+- SQL Server and Oracle.
+- Some AWS exposure.
+
+Java Developer, CorpSystems (2012 - 2016)
+- Spring MVC applications.
+- SQL Server.
+
+Education
+B.Sc. Computer Engineering, National University (2012)
+
+Skills
+Java, Spring Boot, Spring MVC, SQL Server, Oracle, AWS (basic), Git
+
+This is a synthetic CV for a university project. No real person is referenced.

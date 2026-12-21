@@ -1,0 +1,26 @@
+CV - Sarah Johnson
+Backend Developer
+
+Contact: sarah.johnson@example.com | (555) 0104 | linkedin.com/in/sarahj
+
+Summary
+Backend developer with 7 years of experience, primarily in Java and Spring Boot,
+with exposure to AWS and relational databases.
+
+Experience
+Senior Java Developer, EnterpriseCorp (2019 - Present)
+- Java and Spring Boot REST services.
+- Oracle and SQL Server databases.
+- AWS deployment and monitoring.
+
+Java Developer, BigBiz Solutions (2015 - 2019)
+- Spring MVC applications.
+- SQL Server administration.
+
+Education
+B.Sc. Computer Engineering, State College (2015)
+
+Skills
+Java, Spring Boot, Spring MVC, SQL Server, Oracle, AWS, Git, REST API
+
+This is a synthetic CV for a university project. No real person is referenced.

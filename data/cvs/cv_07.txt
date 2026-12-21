@@ -1,0 +1,27 @@
+CV - Priya Nair
+Backend Developer
+
+Contact: priya.nair@example.com | (555) 0107 | linkedin.com/in/priyanair
+
+Summary
+Backend developer with 5 years of experience in Python and Django, PostgreSQL,
+and AWS. Strong focus on API design, testing, and deployment.
+
+Experience
+Backend Developer, WebScale Inc. (2021 - Present)
+- Python and Django REST Framework APIs.
+- PostgreSQL schema design and optimization.
+- AWS (EC2, RDS, IAM) and Docker.
+- Unit and integration testing with pytest.
+
+Software Engineer, API First Co. (2018 - 2021)
+- Django and Flask services.
+- PostgreSQL and Redis.
+
+Education
+B.Sc. Computer Science, Tech University (2018)
+
+Skills
+Python, Django, Flask, PostgreSQL, Redis, AWS, Docker, Git, pytest, REST API
+
+This is a synthetic CV for a university project. No real person is referenced.

@@ -1,0 +1,25 @@
+CV - Michael Torres
+Backend Developer (Junior)
+
+Contact: michael.torres@example.com | (555) 0105 | linkedin.com/in/michaelst
+
+Summary
+Junior backend developer with 3 years of experience in Python and Flask,
+learning AWS and containerization.
+
+Experience
+Junior Backend Developer, AppWorks (2022 - Present)
+- Python and Flask REST APIs.
+- PostgreSQL database queries.
+- Docker basics.
+
+Intern, CodeCamp (2021 - 2022)
+- Python scripting and API testing.
+
+Education
+B.Sc. Information Technology, Community College (2022)
+
+Skills
+Python, Flask, PostgreSQL, Docker, Git, SQL
+
+This is a synthetic CV for a university project. No real person is referenced.

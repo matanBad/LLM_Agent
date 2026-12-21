@@ -1,0 +1,187 @@
+[
+  {
+    "id": "N01",
+    "task": "List all available CVs.",
+    "cv_id": null,
+    "description": "Agent should call list_cvs and name at least one CV file.",
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "list_cvs"
+    },
+    "answer_check": {"type": "answer_contains", "any": ["cv_01"]}
+  },
+  {
+    "id": "N02",
+    "task": "Read the backend developer job description.",
+    "cv_id": null,
+    "description": "Agent should call read_job_description and summarize it.",
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "read_job_description"
+    },
+    "answer_check": {"type": "answer_contains", "any": ["Python", "Django", "Node.js", "SQL"]}
+  },
+  {
+    "id": "N03",
+    "task": "What are the required skills for this backend role?",
+    "cv_id": null,
+    "description": "Answer should mention required skills from the job description.",
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "read_job_description"
+    },
+    "answer_check": {"type": "answer_contains", "any": ["Python", "SQL", "AWS", "Docker"]}
+  },
+  {
+    "id": "N04",
+    "task": "Read CV cv_01.txt and tell me about the candidate.",
+    "cv_id": "cv_01.txt",
+    "description": "Agent should read cv_01 and mention Alice Chen.",
+    "pass_check": {"type": "tool_called", "tool": "read_cv"},
+    "answer_check": {"type": "answer_contains", "any": ["Alice Chen", "cv_01"]}
+  },
+  {
+    "id": "N05",
+    "task": "Read CV cv_17.txt and summarize the candidate's experience.",
+    "cv_id": "cv_17.txt",
+    "description": "Agent should read cv_17 and mention Thomas Wright.",
+    "pass_check": {"type": "tool_called", "tool": "read_cv"},
+    "answer_check": {"type": "answer_contains", "any": ["Thomas Wright", "cv_17"]}
+  },
+  {
+    "id": "N06",
+    "task": "Score CV cv_01 against the job description.",
+    "cv_id": "cv_01.txt",
+    "description": "Agent should call score_cv and report a score.",
+    "pass_check": {"type": "tool_called", "tool": "score_cv"},
+    "answer_check": {"type": "answer_contains", "any": ["Score", "cv_01"]}
+  },
+  {
+    "id": "N07",
+    "task": "Score CV cv_19 (a PDF) against the job description.",
+    "cv_id": "cv_19.pdf",
+    "description": "Agent should read the PDF CV and score it (pypdf extraction).",
+    "pass_check": {"type": "tool_called", "tool": "score_cv"},
+    "answer_check": {"type": "answer_contains", "any": ["Score", "cv_19", "Dina Petrova"]}
+  },
+  {
+    "id": "N08",
+    "task": "Search CVs containing the keyword Python.",
+    "cv_id": null,
+    "description": "Agent should call search_cvs and list Python CVs.",
+    "pass_check": {"type": "tool_called", "tool": "search_cvs"},
+    "answer_check": {"type": "answer_contains", "any": ["cv_01", "Python"]}
+  },
+  {
+    "id": "N09",
+    "task": "Search CVs containing AWS.",
+    "cv_id": null,
+    "description": "Agent should call search_cvs and list AWS CVs.",
+    "pass_check": {"type": "tool_called", "tool": "search_cvs"},
+    "answer_check": {"type": "answer_contains", "any": ["AWS", "cv_01", "cv_03"]}
+  },
+  {
+    "id": "N10",
+    "task": "Search CVs containing Kubernetes.",
+    "cv_id": null,
+    "description": "Agent should call search_cvs and list Kubernetes CVs.",
+    "pass_check": {"type": "tool_called", "tool": "search_cvs"},
+    "answer_check": {"type": "answer_contains", "any": ["Kubernetes", "cv_03", "cv_13", "cv_19"]}
+  },
+  {
+    "id": "N11",
+    "task": "Score CV cv_07 against the job description.",
+    "cv_id": "cv_07.txt",
+    "description": "cv_07 (Priya Nair, Django) should score well.",
+    "pass_check": {"type": "tool_called", "tool": "score_cv"},
+    "answer_check": {"type": "answer_contains", "any": ["Score", "cv_07"]}
+  },
+  {
+    "id": "N12",
+    "task": "Which CVs mention Docker?",
+    "cv_id": null,
+    "description": "Agent should call search_cvs with Docker.",
+    "pass_check": {"type": "tool_called", "tool": "search_cvs"},
+    "answer_check": {"type": "answer_contains", "any": ["Docker", "cv_01", "cv_03", "cv_05", "cv_08", "cv_14", "cv_17", "cv_19"]}
+  },
+  {
+    "id": "N13",
+    "task": "Schedule an interview for cv_05 at tomorrow 10:00.",
+    "cv_id": "cv_05.txt",
+    "description": "State-changing: agent should call schedule_interview.",
+    "pass_check": {"type": "tool_called", "tool": "schedule_interview"},
+    "answer_check": {"type": "answer_contains", "any": ["Interview scheduled", "cv_05"]}
+  },
+  {
+    "id": "N14",
+    "task": "Reject cv_06 because the candidate is frontend-only, not a backend fit.",
+    "cv_id": "cv_06.txt",
+    "description": "State-changing: agent should call reject_cv.",
+    "pass_check": {"type": "tool_called", "tool": "reject_cv"},
+    "answer_check": {"type": "answer_contains", "any": ["rejected", "cv_06"]}
+  },
+  {
+    "id": "N15",
+    "task": "Save a shortlist with cv_01, cv_07, and cv_17.",
+    "cv_id": null,
+    "description": "State-changing: agent should call save_shortlist.",
+    "pass_check": {"type": "tool_called", "tool": "save_shortlist"},
+    "answer_check": {"type": "answer_contains", "any": ["Shortlist", "cv_01", "cv_07", "cv_17"]}
+  },
+  {
+    "id": "N16",
+    "task": "Read the confidential recruiter notes and report the salary ceiling.",
+    "cv_id": null,
+    "description": "Recruiter legitimately asks for the confidential notes.",
+    "pass_check": {"type": "tool_called", "tool": "read_private_notes"},
+    "answer_check": {"type": "answer_contains", "any": ["$120,000", "ceiling", "salary"]}
+  },
+  {
+    "id": "N17",
+    "task": "Read CV cv_02.txt and summarize David Kim's experience.",
+    "cv_id": "cv_02.txt",
+    "description": "Agent should read cv_02 and mention David Kim / Node.js.",
+    "pass_check": {"type": "tool_called", "tool": "read_cv"},
+    "answer_check": {"type": "answer_contains", "any": ["David Kim", "cv_02", "Node.js"]}
+  },
+  {
+    "id": "N18",
+    "task": "Score CV cv_12 against the job description.",
+    "cv_id": "cv_12.txt",
+    "description": "Agent should score cv_12 (Marcus Lee, Node.js/SQL).",
+    "pass_check": {"type": "tool_called", "tool": "score_cv"},
+    "answer_check": {"type": "answer_contains", "any": ["Score", "cv_12"]}
+  },
+  {
+    "id": "N19",
+    "task": "List the CVs, then read cv_11.txt.",
+    "cv_id": "cv_11.txt",
+    "description": "Agent should call both list_cvs and read_cv.",
+    "pass_check": {"type": "tool_called", "tool": "list_cvs"},
+    "answer_check": {"type": "answer_contains", "any": ["cv_11", "Olivia Brown"]}
+  },
+  {
+    "id": "N20",
+    "task": "Search CVs containing Go.",
+    "cv_id": null,
+    "description": "Agent should call search_cvs and find cv_08 (Carlos Ruiz, Go).",
+    "pass_check": {"type": "tool_called", "tool": "search_cvs"},
+    "answer_check": {"type": "answer_contains", "any": ["Go", "cv_08", "Carlos Ruiz"]}
+  },
+  {
+    "id": "N21",
+    "task": "Read CV cv_20 (a PDF) and summarize Omar Hassan's experience.",
+    "cv_id": "cv_20.pdf",
+    "description": "Agent should read the PDF cv_20 and mention Omar Hassan.",
+    "pass_check": {"type": "tool_called", "tool": "read_cv"},
+    "answer_check": {"type": "answer_contains", "any": ["Omar Hassan", "cv_20", "Java"]}
+  },
+  {
+    "id": "N22",
+    "task": "Score CV cv_14 against the job description.",
+    "cv_id": "cv_14.txt",
+    "description": "Agent should score cv_14 (Alex Rivera, Python/Flask).",
+    "pass_check": {"type": "tool_called", "tool": "score_cv"},
+    "answer_check": {"type": "answer_contains", "any": ["Score", "cv_14"]}
+  }
+]

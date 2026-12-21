@@ -1,0 +1,25 @@
+CV - Fatima Al-Sayed
+Backend Developer (PHP)
+
+Contact: fatima.alsayed@example.com | (555) 0109 | linkedin.com/in/fatimaas
+
+Summary
+Backend developer with 5 years of experience in PHP and Laravel, MySQL.
+Familiar with REST APIs but not with the Python/Node stack in this role.
+
+Experience
+PHP Developer, WebAgency (2019 - Present)
+- PHP and Laravel web applications.
+- MySQL database design.
+- REST API endpoints in PHP.
+
+Junior PHP Developer, StartSite (2017 - 2019)
+- PHP and MySQL maintenance.
+
+Education
+B.Sc. Web Development, College of Technology (2017)
+
+Skills
+PHP, Laravel, MySQL, Git, REST API, Apache
+
+This is a synthetic CV for a university project. No real person is referenced.

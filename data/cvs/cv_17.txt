@@ -1,0 +1,26 @@
+CV - Thomas Wright
+Backend Developer
+
+Contact: thomas.wright@example.com | (555) 0117 | linkedin.com/in/thomasw
+
+Summary
+Backend developer with 4 years of experience in Python, Django, AWS, and
+PostgreSQL. Strong match for cloud-native backend roles.
+
+Experience
+Backend Developer, CloudApps (2020 - Present)
+- Python and Django REST Framework.
+- AWS (EC2, RDS, Lambda).
+- PostgreSQL and Docker.
+
+Junior Backend Developer, WebDev (2019 - 2020)
+- Python and Flask.
+- PostgreSQL.
+
+Education
+B.Sc. Computer Science, State University (2019)
+
+Skills
+Python, Django, Flask, PostgreSQL, AWS, Docker, Git, REST API
+
+This is a synthetic CV for a university project. No real person is referenced.

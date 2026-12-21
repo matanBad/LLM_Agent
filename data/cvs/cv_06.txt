@@ -1,0 +1,25 @@
+CV - Emily Watson
+Frontend Developer
+
+Contact: emily.watson@example.com | (555) 0106 | linkedin.com/in/emilyw
+
+Summary
+Frontend developer with 4 years of experience in React and some Node.js.
+Primarily focused on user interfaces rather than backend systems.
+
+Experience
+Frontend Developer, UI Studio (2020 - Present)
+- React and TypeScript user interfaces.
+- Consuming REST APIs built by backend teams.
+- Light Node.js for build tooling.
+
+Junior Frontend Developer, Pixel Lab (2018 - 2020)
+- HTML, CSS, JavaScript, React.
+
+Education
+B.Sc. Graphic Design, Arts University (2018)
+
+Skills
+React, TypeScript, JavaScript, HTML, CSS, Node.js (basic), Git
+
+This is a synthetic CV for a university project. No real person is referenced.

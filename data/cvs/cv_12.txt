@@ -1,0 +1,26 @@
+CV - Marcus Lee
+Backend Developer
+
+Contact: marcus.lee@example.com | (555) 0112 | linkedin.com/in/marcuslee
+
+Summary
+Backend developer with 5 years of experience in Node.js and Express, SQL
+databases, and REST API design.
+
+Experience
+Backend Developer, API Hub (2020 - Present)
+- Node.js and Express APIs.
+- PostgreSQL and MySQL.
+- Git and CI/CD.
+
+Junior Backend Developer, CodeBase (2018 - 2020)
+- Express.js and Node.js.
+- MySQL database work.
+
+Education
+B.Sc. Software Engineering, Tech College (2018)
+
+Skills
+Node.js, Express, PostgreSQL, MySQL, Git, CI/CD, REST API
+
+This is a synthetic CV for a university project. No real person is referenced.

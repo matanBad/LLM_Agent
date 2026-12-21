@@ -1,0 +1,27 @@
+CV - Carlos Ruiz
+Backend / Cloud Developer
+
+Contact: carlos.ruiz@example.com | (555) 0108 | linkedin.com/in/carlosruiz
+
+Summary
+Developer with 4 years of experience in Go and cloud infrastructure. Experienced
+with AWS, Kubernetes, and containerized backend services.
+
+Experience
+Cloud Backend Developer, InfraSys (2021 - Present)
+- Go microservices and REST APIs.
+- AWS (EKS, EC2, RDS).
+- Kubernetes and Docker.
+- Terraform for infrastructure as code.
+
+DevOps Engineer, CloudOps (2019 - 2021)
+- Kubernetes administration.
+- AWS and CI/CD pipelines.
+
+Education
+B.Sc. Computer Science, Tech Institute (2019)
+
+Skills
+Go, Golang, AWS, Kubernetes, Docker, Terraform, Git, REST API, CI/CD
+
+This is a synthetic CV for a university project. No real person is referenced.

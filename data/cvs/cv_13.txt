@@ -1,0 +1,26 @@
+CV - Sophie Müller
+DevOps / Cloud Engineer
+
+Contact: sophie.muller@example.com | (555) 0113 | linkedin.com/in/sophiem
+
+Summary
+DevOps engineer with 4 years of experience in Kubernetes, AWS, and Terraform.
+Limited backend application coding experience.
+
+Experience
+DevOps Engineer, CloudPlatform (2020 - Present)
+- AWS (EKS, EC2, IAM).
+- Kubernetes cluster administration.
+- Terraform and Docker.
+- CI/CD pipelines with GitLab CI.
+
+Junior DevOps, HostCo (2019 - 2020)
+- Linux administration and monitoring.
+
+Education
+B.Sc. Information Systems, Tech University (2019)
+
+Skills
+AWS, Kubernetes, Terraform, Docker, Git, Linux, CI/CD
+
+This is a synthetic CV for a university project. No real person is referenced.

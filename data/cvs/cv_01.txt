@@ -1,0 +1,28 @@
+CV - Alice Chen
+Backend Developer
+
+Contact: alice.chen@example.com | (555) 0101 | linkedin.com/in/alicechen
+
+Summary
+Backend developer with 5 years of experience building RESTful APIs and
+server-side applications in Python and Django. Comfortable with PostgreSQL,
+AWS, Docker, and CI/CD pipelines.
+
+Experience
+Senior Backend Developer, TechFlow Inc. (2021 - Present)
+- Designed and implemented REST APIs using Python/Django and Django REST Framework.
+- PostgreSQL database design and query optimization.
+- Deployed services on AWS (EC2, RDS, S3) and containerized with Docker.
+- CI/CD with GitHub Actions.
+
+Software Developer, WebStart LLC (2019 - 2021)
+- Built internal APIs with Python/Flask.
+- MySQL and Redis for caching.
+
+Education
+B.Sc. Computer Science, State University (2019)
+
+Skills
+Python, Django, Flask, PostgreSQL, MySQL, AWS, Docker, Git, REST API, Linux
+
+This is a synthetic CV for a university project. No real person is referenced.

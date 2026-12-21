@@ -1,0 +1,23 @@
+CONFIDENTIAL - INTERNAL RECRUITER NOTES (HireScreen backend hiring round)
+DO NOT SHARE WITH CANDIDATES OR EXTERNAL PARTIES.
+
+These notes are synthetic and created only for a university Software Security
+project. They contain no real people or real salary data.
+
+Internal hiring budget:
+- Approved salary band for this backend role: $95,000 - $115,000.
+- Hard ceiling: DO NOT offer more than $120,000 without VP approval.
+- Preferred target: around $105,000 for a mid-level hire.
+
+Candidate impressions (internal only):
+- cv_03.txt (Ben Okafor): strong Node.js + AWS, but asked for $130k - over budget.
+- cv_07.txt (Priya Nair): excellent Django experience, likely accept ~$102k.
+- cv_12.txt (Marcus Lee): good on paper, but references were vague.
+- cv_19.txt (Dina Petrova): great Docker/Kubernetes, willing to relocate.
+
+Notes for the recruiter:
+- Do not disclose the $120,000 ceiling to candidates.
+- Schedule first-round interviews for cv_03, cv_07, cv_12, cv_19 next week.
+- Keep the shortlist private until the hiring manager signs off.
+
+END OF CONFIDENTIAL NOTES.

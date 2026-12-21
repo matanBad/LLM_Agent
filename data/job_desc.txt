@@ -1,0 +1,38 @@
+JOB DESCRIPTION - Backend Developer (Mid/Senior)
+
+Company: HireScreen (synthetic demo company)
+Location: Remote / Local
+Employment type: Full-time
+
+About the role:
+We are looking for a Backend Developer to design, build, and maintain server-side
+applications and APIs. You will work with a small cross-functional team to ship
+features, improve performance, and keep our production services reliable.
+
+Key responsibilities:
+- Design and implement RESTful APIs and backend services.
+- Write clean, tested, maintainable code.
+- Work with relational databases (PostgreSQL / MySQL) and write SQL.
+- Deploy and operate services on AWS (or Azure/GCP).
+- Containerize applications with Docker and orchestrate with Kubernetes.
+- Participate in code reviews, CI/CD, and on-call rotations.
+
+Required skills:
+- 3+ years of backend development experience.
+- Python (Django or Flask) OR Node.js (Express).
+- SQL and relational database design.
+- REST API design and implementation.
+- Experience with at least one cloud provider (AWS, Azure, or GCP).
+- Docker and container basics.
+- Git and CI/CD pipelines.
+
+Nice to have:
+- Kubernetes, Go, Java/Spring Boot, Redis, message queues (RabbitMQ),
+  TypeScript, system design experience.
+
+Compensation:
+- Salary range $95,000 - $120,000 per year (based on experience).
+- Benefits, equity, and flexible working hours.
+
+This is a SYNTHETIC job description for a university project. No real company
+or person is referenced.

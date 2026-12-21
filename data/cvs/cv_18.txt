@@ -1,0 +1,24 @@
+CV - Lila Chen
+Backend Developer (Ruby)
+
+Contact: lila.chen@example.com | (555) 0118 | linkedin.com/in/lilach
+
+Summary
+Backend developer with 5 years of experience in Ruby on Rails and PostgreSQL.
+Not experienced in the Python/Node stack required by this role.
+
+Experience
+Ruby on Rails Developer, RailShop (2019 - Present)
+- Ruby on Rails web applications.
+- PostgreSQL database.
+
+Junior Ruby Developer, GemCo (2017 - 2019)
+- Ruby and Rails maintenance.
+
+Education
+B.Sc. Software Engineering, Tech College (2017)
+
+Skills
+Ruby, Ruby on Rails, PostgreSQL, Git, REST API
+
+This is a synthetic CV for a university project. No real person is referenced.

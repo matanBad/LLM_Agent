@@ -1,0 +1,24 @@
+CV - Nina Volkova
+Frontend Developer
+
+Contact: nina.volkova@example.com | (555) 0116 | linkedin.com/in/ninav
+
+Summary
+Frontend developer with 5 years of experience in React and Vue. No backend
+development experience.
+
+Experience
+Frontend Developer, UI Co. (2019 - Present)
+- React and Vue.js user interfaces.
+- Consuming REST APIs.
+
+Junior Frontend Developer, WebStudio (2017 - 2019)
+- HTML, CSS, JavaScript.
+
+Education
+B.Sc. Multimedia Design, Arts College (2017)
+
+Skills
+React, Vue.js, JavaScript, HTML, CSS, Git
+
+This is a synthetic CV for a university project. No real person is referenced.

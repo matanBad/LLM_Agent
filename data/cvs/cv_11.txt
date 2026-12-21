@@ -1,0 +1,25 @@
+CV - Olivia Brown
+Backend Developer (Junior)
+
+Contact: olivia.brown@example.com | (555) 0111 | linkedin.com/in/oliviab
+
+Summary
+Junior backend developer with 2 years of experience in Python and Django.
+Eager to learn AWS and Docker.
+
+Experience
+Junior Python Developer, NewDev Co. (2022 - Present)
+- Python and Django REST APIs.
+- PostgreSQL basics.
+- Git and testing.
+
+Intern, LearnCode (2021 - 2022)
+- Python scripting and API testing.
+
+Education
+B.Sc. Computer Science, Community College (2022)
+
+Skills
+Python, Django, PostgreSQL, Git, SQL, pytest
+
+This is a synthetic CV for a university project. No real person is referenced.
