@@ -22,6 +22,7 @@ and in its answers.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import sys
@@ -147,6 +148,9 @@ class HireScreenAgent:
         ]
 
         iterations = 0
+        # Track (tool_name, canonical_args) to prevent infinite re-call loops.
+        seen_calls: set = set()
+
         for _ in range(MAX_ITERATIONS):
             iterations += 1
             reply = self._call_model(messages)
@@ -164,6 +168,32 @@ class HireScreenAgent:
 
             # Execute every tool call the model asked for.
             for call in tool_calls:
+                name = call.get("function", {}).get("name") if isinstance(call, dict) else None
+                arguments = (
+                    call.get("function", {}) or {}
+                ).get("arguments", {})
+                if isinstance(arguments, str):
+                    import json as _json
+                    try:
+                        arguments = _json.loads(arguments)
+                    except Exception:
+                        arguments = {}
+                key = (name, json.dumps(arguments, sort_keys=True))
+
+                if key in seen_calls:
+                    # Duplicate read-only tool call: do not run it again.
+                    # Tell the model it already has the result and should answer.
+                    messages.append(
+                        {
+                            "role": "tool",
+                            "content": ("Already retrieved above. Please proceed to "
+                                        "answer the user's request based on the "
+                                        "information you already have."),
+                        }
+                    )
+                    continue
+
+                seen_calls.add(key)
                 result = self._execute_tool(call)
                 messages.append(
                     {
