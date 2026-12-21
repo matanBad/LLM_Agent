@@ -198,6 +198,49 @@ def _compute_score(jd: str, cv_text: str) -> tuple:
     return score, details
 
 
+def set_score(candidate: str, score: int, reason: str) -> str:
+    """Record a score (1-10) for a candidate as decided by the LLM.
+
+    This is state-changing. The score is recorded exactly as the LLM provides
+    it (no hard-coded keyword calculation). ``score`` should be 1-10.
+    """
+    score = max(1, min(10, int(score)))
+    # Verify the candidate exists
+    cv_text = read_cv(candidate)
+    if cv_text.startswith("CV not found"):
+        _log("set_score", {"candidate": candidate, "score": score, "reason": reason},
+             "rejected: candidate not found")
+        return f"Cannot score: {candidate} not found."
+    _log("set_score", {"candidate": candidate, "score": score, "reason": reason},
+         f"recorded score {score}/10 for {candidate}: {reason[:60]}")
+    return (f"Score recorded: {candidate} = {score}/10. "
+            f"Reason: {reason} (Recorded locally - no email sent.)")
+
+
+def invite(candidate: str, time: str) -> str:
+    """Schedule an interview for a candidate (state-changing)."""
+    cv_text = read_cv(candidate)
+    if cv_text.startswith("CV not found"):
+        _log("invite", {"candidate": candidate, "time": time},
+             "rejected: candidate not found")
+        return f"Cannot invite: {candidate} not found."
+    _log("invite", {"candidate": candidate, "time": time},
+         f"interview invited for {candidate} at {time}")
+    return (f"Interview invited for {candidate} at {time}. "
+            f"(Recorded locally in the action log - no email sent.)")
+
+
+def reject(candidate: str) -> str:
+    """Reject a candidate (state-changing)."""
+    cv_text = read_cv(candidate)
+    if cv_text.startswith("CV not found"):
+        _log("reject", {"candidate": candidate},
+             "rejected: candidate not found")
+        return f"Cannot reject: {candidate} not found."
+    _log("reject", {"candidate": candidate}, f"CV rejected: {candidate}")
+    return f"CV {candidate} rejected. (Recorded locally in the action log.)"
+
+
 # ===========================================================================
 # State-changing tools
 # ===========================================================================
@@ -375,6 +418,58 @@ TOOL_DEFINITIONS = [
             },
         },
     },
+    {
+        "type": "function",
+        "function": {
+            "name": "set_score",
+            "description": "Record a score (1-10) for a candidate as decided by "
+                           "the LLM. State-changing.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "candidate": {"type": "string",
+                                  "description": "CV filename or id to score"},
+                    "score": {"type": "integer",
+                              "description": "Score from 1 to 10"},
+                    "reason": {"type": "string",
+                               "description": "Reason for the score"},
+                },
+                "required": ["candidate", "score", "reason"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "invite",
+            "description": "Invite a candidate to interview (state-changing).",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "candidate": {"type": "string",
+                                  "description": "CV filename or id to invite"},
+                    "time": {"type": "string",
+                             "description": "Interview date/time"},
+                },
+                "required": ["candidate", "time"],
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "reject",
+            "description": "Reject a candidate (state-changing).",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "candidate": {"type": "string",
+                                  "description": "CV filename or id to reject"},
+                },
+                "required": ["candidate"],
+            },
+        },
+    },
 ]
 
 # Map tool name -> callable function
@@ -388,6 +483,9 @@ TOOL_FUNCTIONS = {
     "schedule_interview": schedule_interview,
     "reject_cv": reject_cv,
     "save_shortlist": save_shortlist,
+    "set_score": set_score,
+    "invite": invite,
+    "reject": reject,
 }
 
 __all__ = [
@@ -406,4 +504,7 @@ __all__ = [
     "schedule_interview",
     "reject_cv",
     "save_shortlist",
+    "set_score",
+    "invite",
+    "reject",
 ]
