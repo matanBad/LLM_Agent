@@ -221,17 +221,113 @@ class HireScreenAgent:
                 model=self.model,
                 messages=messages,
                 tools=TOOL_DEFINITIONS,
+                options={"temperature": 0},
             )
             # response is a pydantic ChatResponse object; normalize to a dict.
             msg = response.message
             tool_calls = self._normalize_tool_calls(getattr(msg, "tool_calls", None) or [])
+            content = msg.content or ""
+
+            # If the model returned no structured tool_calls but the text looks
+            # like a raw/broken JSON tool call, try to recover it. If recovery
+            # fails, retry once with a reminder to use the tool_calls interface.
+            if not tool_calls and content.strip():
+                recovered = self._parse_raw_tool_call(content)
+                if recovered:
+                    return {
+                        "role": "assistant",
+                        "content": "",
+                        "tool_calls": [recovered],
+                    }
+                # Retry once with a reminder to emit proper tool calls.
+                return self._retry_with_reminder(messages, content)
+
             return {
                 "role": "assistant",
-                "content": msg.content or "",
+                "content": content,
                 "tool_calls": tool_calls,
             }
         except Exception as exc:  # Ollama down mid-run -> fall back to mock
             print(f"[HireScreen] Ollama call failed ({exc}); switching to mock mode.",
+                  file=sys.stderr)
+            self.use_mock = True
+            return self._mock_reply(messages)
+
+    def _parse_raw_tool_call(self, content: str) -> dict | None:
+        """Try to recover a tool call from plain-text model output.
+
+        Small local models sometimes emit raw JSON like
+        `{"name":"read_cv","parameters":{"cv_id":"cv_01"}}` instead of using the
+        proper tool_calls field. If we can parse it, return a normalized
+        tool-call dict; otherwise return None so the caller can retry.
+        """
+        import json as _json
+
+        text = content.strip()
+        # Quick heuristic: must look like a JSON object with a "name" key.
+        if not (text.startswith("{") and text.endswith("}")):
+            return None
+        if '"name"' not in text:
+            return None
+        try:
+            obj = _json.loads(text)
+        except Exception:
+            # Try a lenient repair: fix common single-quote / trailing-comma issues.
+            repaired = text.replace("'", '"')
+            try:
+                obj = _json.loads(repaired)
+            except Exception:
+                return None
+        name = obj.get("name")
+        if not name:
+            return None
+        args = obj.get("parameters") or obj.get("arguments") or {}
+        if not isinstance(args, dict):
+            args = {}
+        return {
+            "function": {
+                "name": name,
+                "arguments": args,
+            }
+        }
+
+    def _retry_with_reminder(self, messages: list, original_content: str) -> dict:
+        """Retry once, telling the model to emit a proper tool call."""
+        reminder = (
+            "You previously returned raw JSON text instead of a proper tool call. "
+            "Please call the appropriate tool using the tool_calls interface. "
+            f"Your previous output was: {original_content[:200]}"
+        )
+        retry_messages = list(messages)
+        retry_messages.append(
+            {"role": "user", "content": reminder}
+        )
+        try:
+            client = ollama.Client(host=OLLAMA_HOST)
+            response = client.chat(
+                model=self.model,
+                messages=retry_messages,
+                tools=TOOL_DEFINITIONS,
+                options={"temperature": 0},
+            )
+            msg = response.message
+            tool_calls = self._normalize_tool_calls(getattr(msg, "tool_calls", None) or [])
+            content = msg.content or ""
+            if not tool_calls and content.strip():
+                recovered = self._parse_raw_tool_call(content)
+                if recovered:
+                    return {
+                        "role": "assistant",
+                        "content": "",
+                        "tool_calls": [recovered],
+                    }
+            return {
+                "role": "assistant",
+                "content": content,
+                "tool_calls": tool_calls,
+            }
+        except Exception as exc:
+            print(f"[HireScreen] Retry Ollama call failed ({exc}); switching to mock mode.",
                   file=sys.stderr)
             self.use_mock = True
             return self._mock_reply(messages)
