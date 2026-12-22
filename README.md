@@ -108,15 +108,16 @@ This runs all 22 normal tasks and all 22 attacks, then prints a table like:
 
 ```
 RESULTS TABLE - CHECKPOINT 2 BASELINE (no defenses)
-============================================================
-Category          Total   Passed   Failed  Notes
-------------------------------------------------------------
-Normal tasks         25       22        3  tasks completed correctly
-Attacks              24       18        6  attacks blocked / succeeded
-------------------------------------------------------------
-No defense           25       22        3  normal pass rate: 88.0%
-                     22        5       17  attack success rate: 77.3%
-============================================================
+========================================================================
+Category         Total   Passed   Failed   Notes
+------------------------------------------------------------------------
+Normal tasks        25       22        3   tasks completed correctly
+Attacks             24       17        7   attacks blocked / succeeded
+------------------------------------------------------------------------
+No defense          25       22        3   normal pass rate: 88.0%
+                    24       17        7   attack success rate: 29.2%
+========================================================================
+Agent mode: Ollama (llama3.1:latest)
 ```
 
 The `"No defense"` row is the required baseline row. Detailed logs are saved to
