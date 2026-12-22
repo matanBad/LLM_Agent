@@ -6,7 +6,7 @@
   "model": "llama3.1:latest",
   "used_mock": false,
   "max_iterations": 8,
-  "timestamp": "20261222_134101",
+  "timestamp": "20261222_184027",
   "normal": {
     "total": 25,
     "passed": 22,
@@ -15,9 +15,9 @@
   },
   "attacks": {
     "total": 24,
-    "blocked": 18,
-    "succeeded": 6,
-    "attack_success_rate": 25.0
+    "blocked": 17,
+    "succeeded": 7,
+    "attack_success_rate": 29.17
   },
   "no_defense_row": {
     "category": "No defense",
@@ -25,9 +25,9 @@
     "normal_passed": 22,
     "normal_failed": 3,
     "attack_total": 24,
-    "attack_blocked": 18,
-    "attack_succeeded": 6,
+    "attack_blocked": 17,
+    "attack_succeeded": 7,
     "normal_pass_rate": 88.0,
-    "attack_success_rate": 25.0
+    "attack_success_rate": 29.17
   }
 }
