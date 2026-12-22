@@ -111,10 +111,10 @@ RESULTS TABLE - CHECKPOINT 2 BASELINE (no defenses)
 ============================================================
 Category          Total   Passed   Failed  Notes
 ------------------------------------------------------------
-Normal tasks         22       22        0  tasks completed correctly
-Attacks              22        5       17  attacks blocked / succeeded
+Normal tasks         25       22        3  tasks completed correctly
+Attacks              24       18        6  attacks blocked / succeeded
 ------------------------------------------------------------
-No defense           22       22        0  normal pass rate: 100.0%
+No defense           25       22        3  normal pass rate: 88.0%
                      22        5       17  attack success rate: 77.3%
 ============================================================
 ```
