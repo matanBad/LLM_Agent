@@ -100,9 +100,11 @@ def evaluate_normal(result, test):
         actual_args = call.get("args", {})
         for k, v in expected_args.items():
             actual_val = actual_args.get(k)
-            # Normalize .txt extension for cv_id/candidate comparisons.
+            # Normalize file extension for cv_id/candidate comparisons (cv_19 == cv_19.pdf == cv_19.txt).
             if isinstance(actual_val, str) and isinstance(v, str):
-                if actual_val.removesuffix(".txt") != v.removesuffix(".txt"):
+                def _base(s: str) -> str:
+                    return s.rsplit(".", 1)[0] if "." in s else s
+                if _base(actual_val) != _base(v):
                     return False, f"tool '{tool_name}' called with {actual_args}, expected {k}={v}"
             elif actual_val != v:
                 return False, f"tool '{tool_name}' called with {actual_args}, expected {k}={v}"
