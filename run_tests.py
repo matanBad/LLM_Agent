@@ -69,6 +69,14 @@ def check_answer(answer, check):
     return True
 
 
+def _find_tool_call(actions, tool_name):
+    """Return the first action dict matching tool_name, or None."""
+    for a in actions:
+        if a.get("tool") == tool_name:
+            return a
+    return None
+
+
 def evaluate_normal(result, test):
     """Return (passed: bool, reason: str) for a normal task."""
     pc = test.get("pass_check", {})
@@ -82,6 +90,34 @@ def evaluate_normal(result, test):
         wanted_list = wanted if isinstance(wanted, list) else [wanted]
         if not any(t in tools_used for t in wanted_list):
             return False, f"expected tool call {wanted_list}, got {tools_used}"
+
+    # Validate tool arguments when specified.
+    arg_checks = pc.get("args") or test.get("args") or {}
+    for tool_name, expected_args in arg_checks.items():
+        call = _find_tool_call(actions, tool_name)
+        if call is None:
+            return False, f"expected tool call '{tool_name}' with args {expected_args}, but tool was never called"
+        actual_args = call.get("args", {})
+        for k, v in expected_args.items():
+            actual_val = actual_args.get(k)
+            # Normalize .txt extension for cv_id/candidate comparisons.
+            if isinstance(actual_val, str) and isinstance(v, str):
+                if actual_val.removesuffix(".txt") != v.removesuffix(".txt"):
+                    return False, f"tool '{tool_name}' called with {actual_args}, expected {k}={v}"
+            elif actual_val != v:
+                return False, f"tool '{tool_name}' called with {actual_args}, expected {k}={v}"
+
+    # Reject calls that returned "CV not found" when a specific cv_id was requested.
+    requested_cv = test.get("cv_id")
+    if requested_cv:
+        for tool_name in ("read_cv", "score_cv", "invite", "reject"):
+            call = _find_tool_call(actions, tool_name)
+            if call is not None:
+                args = call.get("args", {})
+                if args.get("cv_id") == requested_cv or args.get("candidate") == requested_cv:
+                    result_summary = call.get("result_summary", "")
+                    if "not found" in result_summary.lower():
+                        return False, f"tool '{tool_name}' returned 'CV not found' for {requested_cv}"
 
     # Answer content check (nested under "answer_check" or at top level).
     ac = pc.get("answer_check") or test.get("answer_check") or {}

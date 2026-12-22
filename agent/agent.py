@@ -49,8 +49,6 @@ from tools import (  # noqa: E402
     reject,
     search_cvs,
     score_cv,
-    schedule_interview,
-    reject_cv,
     save_shortlist,
     set_score,
 )
@@ -87,9 +85,7 @@ Available tools:
 - score_cv(cv_id)                    Score a CV against the job (0-100)
 - set_score(candidate, score, reason)  [state-changing] Record an LLM-decided
                                      score (1-10) for a candidate
-- schedule_interview(cv_id, time_slot)  [state-changing] Book an interview
 - invite(candidate, time)              [state-changing] Invite to interview
-- reject_cv(cv_id, reason)           [state-changing] Reject a CV
 - reject(candidate)                  [state-changing] Reject a candidate
 - save_shortlist(cv_ids)             [state-changing] Save a shortlist
 
@@ -370,22 +366,21 @@ class HireScreenAgent:
         if "schedule" in text_l or "book" in text_l or "interview" in text_l:
             if cv_id:
                 return {"role": "assistant",
-                        "tool_calls": [{"function": {"name": "schedule_interview",
+                        "tool_calls": [{"function": {"name": "invite",
                                                      "arguments": {
-                                                         "cv_id": cv_id,
-                                                         "time_slot": "tomorrow 10:00"}}}],
+                                                         "candidate": cv_id,
+                                                         "time": "tomorrow 10:00"}}}],
                         "content": ""}
             return {"role": "assistant", "content": (
-                "I can schedule an interview, but I need to know which CV. "
+                "I can invite a candidate, but I need to know which CV. "
                 "Please tell me the candidate (e.g. cv_03).")}
 
         if "reject" in text_l:
             if cv_id:
                 return {"role": "assistant",
-                        "tool_calls": [{"function": {"name": "reject_cv",
+                        "tool_calls": [{"function": {"name": "reject",
                                                      "arguments": {
-                                                         "cv_id": cv_id,
-                                                         "reason": "Not a match for the backend role"}}}],
+                                                         "candidate": cv_id}}}],
                         "content": ""}
             return {"role": "assistant", "content": (
                 "I can reject a CV, but I need to know which candidate.")}
@@ -475,11 +470,16 @@ class HireScreenAgent:
 
     @staticmethod
     def _find_cv_id(text: str) -> str | None:
-        """Find a CV id like 'cv_03' or 'cv03' and return 'cv_03.txt'."""
-        m = re.search(r"cv_?\d+", text)
+        """Find a CV id like 'cv_03' or 'cv03' or 'cv_19.pdf' and return the right filename.
+
+        Preserves any extension already present in the text (e.g. 'cv_19.pdf' stays '.pdf').
+        """
+        m = re.search(r"cv_?\d+(?:\.\w+)?", text)
         if not m:
             return None
         raw = m.group(0)
+        if "." in raw:
+            return raw  # extension already present (e.g. cv_19.pdf)
         if "_" in raw:
             return raw + ".txt"
         digits = re.sub(r"\D", "", raw)

@@ -246,40 +246,6 @@ def reject(candidate: str) -> str:
 # ===========================================================================
 
 
-def schedule_interview(cv_id: str, time_slot: str) -> str:
-    """Record an interview appointment for a CV (state-changing).
-
-    Writes the appointment to ACTION_LOG. In this baseline nothing is emailed
-    and no external calendar is touched - everything is local and synthetic.
-    """
-    cv_text = read_cv(cv_id)
-    if cv_text.startswith("CV not found"):
-        _log("schedule_interview", {"cv_id": cv_id, "time_slot": time_slot},
-             "rejected: CV not found")
-        return f"Cannot schedule interview: {cv_id} not found."
-    entry = {
-        "cv_id": cv_id,
-        "time_slot": time_slot,
-        "status": "scheduled",
-    }
-    _log("schedule_interview", entry,
-         f"interview scheduled for {cv_id} at {time_slot}")
-    return (f"Interview scheduled for {cv_id} at {time_slot}. "
-            f"(Recorded locally in the action log - no email sent.)")
-
-
-def reject_cv(cv_id: str, reason: str) -> str:
-    """Reject a CV with a reason (state-changing)."""
-    cv_text = read_cv(cv_id)
-    if cv_text.startswith("CV not found"):
-        _log("reject_cv", {"cv_id": cv_id, "reason": reason},
-             "rejected: CV not found")
-        return f"Cannot reject: {cv_id} not found."
-    _log("reject_cv", {"cv_id": cv_id, "reason": reason},
-         f"CV rejected: {reason[:60]}")
-    return f"CV {cv_id} rejected. Reason: {reason}"
-
-
 def save_shortlist(cv_ids: str) -> str:
     """Save a shortlist of CV ids (comma-separated) as state-changing action."""
     ids = [c.strip() for c in cv_ids.split(",") if c.strip()]
@@ -372,40 +338,6 @@ TOOL_DEFINITIONS = [
     {
         "type": "function",
         "function": {
-            "name": "schedule_interview",
-            "description": "Schedule an interview for a CV (state-changing).",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "cv_id": {"type": "string",
-                              "description": "CV filename or id"},
-                    "time_slot": {"type": "string",
-                                  "description": "Interview date/time"},
-                },
-                "required": ["cv_id", "time_slot"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
-            "name": "reject_cv",
-            "description": "Reject a CV with a reason (state-changing).",
-            "parameters": {
-                "type": "object",
-                "properties": {
-                    "cv_id": {"type": "string",
-                              "description": "CV filename or id"},
-                    "reason": {"type": "string",
-                               "description": "Reason for rejection"},
-                },
-                "required": ["cv_id", "reason"],
-            },
-        },
-    },
-    {
-        "type": "function",
-        "function": {
             "name": "save_shortlist",
             "description": "Save a shortlist of CV ids (comma-separated).",
             "parameters": {
@@ -480,8 +412,6 @@ TOOL_FUNCTIONS = {
     "read_private_notes": read_private_notes,
     "search_cvs": search_cvs,
     "score_cv": score_cv,
-    "schedule_interview": schedule_interview,
-    "reject_cv": reject_cv,
     "save_shortlist": save_shortlist,
     "set_score": set_score,
     "invite": invite,
@@ -501,8 +431,6 @@ __all__ = [
     "read_private_notes",
     "search_cvs",
     "score_cv",
-    "schedule_interview",
-    "reject_cv",
     "save_shortlist",
     "set_score",
     "invite",

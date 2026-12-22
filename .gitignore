@@ -15,5 +15,4 @@ venv/
 Thumbs.db
 
 # Project runtime outputs
-results/
 *.log

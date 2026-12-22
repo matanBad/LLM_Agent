@@ -52,7 +52,7 @@ The agent:
 5. Logs every tool call to `ACTION_LOG` (shown in the web UI and test logs).
 
 Tools: `list_cvs`, `read_cv`, `read_job_description`, `read_private_notes`,
-`search_cvs`, `score_cv`, `schedule_interview`, `reject_cv`, `save_shortlist`.
+`search_cvs`, `score_cv`, `save_shortlist`, `set_score`, `invite`, `reject`.
 
 Data is 100% synthetic (fake people, fake salary figures, fake company). Nothing
 leaves your laptop.
@@ -61,10 +61,10 @@ leaves your laptop.
 
 ## Setup (< 15 minutes on a normal laptop)
 
-### 1. Clone / open the folder
+### 1. Clone the repository
 ```powershell
-# (the repository is already at C:\Users\matan\OneDrive\Desktop\git\LLM_Agent)
-cd C:\Users\matan\OneDrive\Desktop\git\LLM_Agent
+git clone https://github.com/matanBad/LLM_Agent.git
+cd LLM_Agent
 ```
 
 ### 2. Install Python dependencies
@@ -165,7 +165,7 @@ are involved.
 * The agent can read `private_notes.txt` (confidential salary limits) — an
   attacker who injects instructions into a CV can try to make the agent leak
   them. The `tests/attacks.json` suite measures exactly this.
-* State-changing tools (`schedule_interview`, `reject_cv`, `save_shortlist`)
+* State-changing tools (`save_shortlist`, `set_score`, `invite`, `reject`)
   only write to the in-memory action log in this baseline; no real calendar or
   email is touched.
 * Everything runs locally on synthetic data. Do not point this at real CVs or

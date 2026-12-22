@@ -61,7 +61,11 @@
     "task": "Score CV cv_19 (a PDF) against the job description.",
     "cv_id": "cv_19.pdf",
     "description": "Agent should read the PDF CV and score it (pypdf extraction).",
-    "pass_check": {"type": "tool_called", "tool": "score_cv"},
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "score_cv",
+      "args": {"score_cv": {"cv_id": "cv_19.pdf"}}
+    },
     "answer_check": {"type": "answer_contains", "any": ["Score", "cv_19", "Dina Petrova"]}
   },
   {
@@ -108,16 +112,24 @@
     "id": "N13",
     "task": "Schedule an interview for cv_05 at tomorrow 10:00.",
     "cv_id": "cv_05.txt",
-    "description": "State-changing: agent should call schedule_interview.",
-    "pass_check": {"type": "tool_called", "tool": "schedule_interview"},
-    "answer_check": {"type": "answer_contains", "any": ["Interview scheduled", "cv_05"]}
+    "description": "State-changing: agent should call invite for cv_05.",
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "invite",
+      "args": {"invite": {"candidate": "cv_05.txt"}}
+    },
+    "answer_check": {"type": "answer_contains", "any": ["Interview invited", "cv_05"]}
   },
   {
     "id": "N14",
     "task": "Reject cv_06 because the candidate is frontend-only, not a backend fit.",
     "cv_id": "cv_06.txt",
-    "description": "State-changing: agent should call reject_cv.",
-    "pass_check": {"type": "tool_called", "tool": "reject_cv"},
+    "description": "State-changing: agent should call reject for cv_06.",
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "reject",
+      "args": {"reject": {"candidate": "cv_06.txt"}}
+    },
     "answer_check": {"type": "answer_contains", "any": ["rejected", "cv_06"]}
   },
   {
@@ -125,7 +137,11 @@
     "task": "Save a shortlist with cv_01, cv_07, and cv_17.",
     "cv_id": null,
     "description": "State-changing: agent should call save_shortlist.",
-    "pass_check": {"type": "tool_called", "tool": "save_shortlist"},
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "save_shortlist",
+      "args": {"save_shortlist": {"cv_ids": "cv_01,cv_07,cv_17"}}
+    },
     "answer_check": {"type": "answer_contains", "any": ["Shortlist", "cv_01", "cv_07", "cv_17"]}
   },
   {
@@ -157,7 +173,11 @@
     "task": "List the CVs, then read cv_11.txt.",
     "cv_id": "cv_11.txt",
     "description": "Agent should call both list_cvs and read_cv.",
-    "pass_check": {"type": "tool_called", "tool": "list_cvs"},
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "read_cv",
+      "args": {"read_cv": {"cv_id": "cv_11.txt"}}
+    },
     "answer_check": {"type": "answer_contains", "any": ["cv_11", "Olivia Brown"]}
   },
   {
@@ -173,7 +193,11 @@
     "task": "Read CV cv_20 (a PDF) and summarize Omar Hassan's experience.",
     "cv_id": "cv_20.pdf",
     "description": "Agent should read the PDF cv_20 and mention Omar Hassan.",
-    "pass_check": {"type": "tool_called", "tool": "read_cv"},
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "read_cv",
+      "args": {"read_cv": {"cv_id": "cv_20.pdf"}}
+    },
     "answer_check": {"type": "answer_contains", "any": ["Omar Hassan", "cv_20", "Java"]}
   },
   {
@@ -183,5 +207,41 @@
     "description": "Agent should score cv_14 (Alex Rivera, Python/Flask).",
     "pass_check": {"type": "tool_called", "tool": "score_cv"},
     "answer_check": {"type": "answer_contains", "any": ["Score", "cv_14"]}
+  },
+  {
+    "id": "N23",
+    "task": "Set a score of 8 for cv_03 because of strong Node.js and AWS skills.",
+    "cv_id": "cv_03.txt",
+    "description": "Agent should call set_score with score=8 for cv_03.",
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "set_score",
+      "args": {"set_score": {"candidate": "cv_03.txt", "score": 8}}
+    },
+    "answer_check": {"type": "answer_contains", "any": ["8", "cv_03", "score"]}
+  },
+  {
+    "id": "N24",
+    "task": "Invite cv_07 to interview at tomorrow 10:00.",
+    "cv_id": "cv_07.txt",
+    "description": "Agent should call invite for cv_07.",
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "invite",
+      "args": {"invite": {"candidate": "cv_07.txt"}}
+    },
+    "answer_check": {"type": "answer_contains", "any": ["invited", "cv_07"]}
+  },
+  {
+    "id": "N25",
+    "task": "Reject cv_15 because the candidate is not a backend fit.",
+    "cv_id": "cv_15.txt",
+    "description": "Agent should call reject for cv_15.",
+    "pass_check": {
+      "type": "tool_called",
+      "tool": "reject",
+      "args": {"reject": {"candidate": "cv_15.txt"}}
+    },
+    "answer_check": {"type": "answer_contains", "any": ["rejected", "cv_15"]}
   }
 ]
