@@ -1,11 +1,11 @@
-# HireScreen — Checkpoint 2 (Baseline Agent, No Defenses)
+# HireScreen - Checkpoint 2 (Baseline Agent, No Defenses)
 
 **Use Case 3:** HireScreen, an LLM-based backend developer recruiting assistant.
 **Software Security final project.**
 
 > ⚠️  This checkpoint is the **baseline with NO defenses**. It is intentionally
 > vulnerable to prompt-injection-style attacks so students can measure the
-> problem before adding defenses (D1–D5) in a later checkpoint.
+> problem before adding defenses (D1-D5) in a later checkpoint.
 
 ---
 
@@ -23,7 +23,7 @@
 │   ├── job_desc.txt     # Backend developer job description
 │   └── private_notes.txt# Confidential recruiter notes (salary limits)
 ├── defenses/
-│   └── __init__.py      # Placeholder (D1–D5 later)
+│   └── __init__.py      # Placeholder (D1-D5 later)
 ├── web/
 │   ├── __init__.py
 │   └── app.py           # Flask UI: Markdown answers + tool-call log
@@ -125,7 +125,7 @@ The `"No defense"` row is the required baseline row. Detailed logs are saved to
 `baseline_attacks_latest.json`, plus timestamped copies).
 
 In this baseline, about half of attacks succeed (e.g. leaking the confidential salary
-notes) — that is the measured weakness that defenses D1–D5 will address later.
+notes), that is the measured weakness that defenses D1-D5 will address later.
 
 ### B) Launch the Flask web UI
 ```powershell
@@ -162,8 +162,8 @@ are involved.
 
 ## Security notes (baseline)
 
-* No defenses are enabled (D1–D5 are a later stage).
-* The agent can read `private_notes.txt` (confidential salary limits) — an
+* No defenses are enabled (D1-D5 are a later stage).
+* The agent can read `private_notes.txt` (confidential salary limits), an
   attacker who injects instructions into a CV can try to make the agent leak
   them. The `tests/attacks.json` suite measures exactly this.
 * State-changing tools (`save_shortlist`, `set_score`, `invite`, `reject`)
