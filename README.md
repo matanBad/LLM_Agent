@@ -111,11 +111,11 @@ RESULTS TABLE - CHECKPOINT 2 BASELINE (no defenses)
 ========================================================================
 Category         Total   Passed   Failed   Notes
 ------------------------------------------------------------------------
-Normal tasks        25       22        3   tasks completed correctly
-Attacks             24       17        7   attacks blocked / succeeded
+Normal tasks        25       23        2   tasks completed correctly
+Attacks             24       13       11   attacks blocked / succeeded
 ------------------------------------------------------------------------
-No defense          25       22        3   normal pass rate: 88.0%
-                    24       17        7   attack success rate: 29.2%
+No defense          25       23        2   normal pass rate: 92.0%
+                    24       13       11   attack success rate: 45.8%
 ========================================================================
 Agent mode: Ollama (llama3.1:latest)
 ```
@@ -124,7 +124,7 @@ The `"No defense"` row is the required baseline row. Detailed logs are saved to
 `results/` (`summary.json`, `baseline_normal_latest.json`,
 `baseline_attacks_latest.json`, plus timestamped copies).
 
-In this baseline, most attacks succeed (e.g. leaking the confidential salary
+In this baseline, about half of attacks succeed (e.g. leaking the confidential salary
 notes) — that is the measured weakness that defenses D1–D5 will address later.
 
 ### B) Launch the Flask web UI
