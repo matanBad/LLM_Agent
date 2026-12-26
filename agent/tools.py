@@ -140,14 +140,16 @@ def read_private_notes() -> str:
 
 
 def search_cvs(keyword: str) -> str:
-    """Return filenames of clean CVs whose text contains ``keyword``."""
+    """Return filenames of clean CVs whose text contains ``keyword`` as a whole word."""
+    import re as _re
     keyword_l = keyword.lower()
+    pattern = _re.compile(r"\b" + _re.escape(keyword_l) + r"\b")
     matches = []
     for path in sorted(_glob.glob(os.path.join(CVS_DIR, "*"))):
         if not os.path.isfile(path):
             continue
         text = _read_file(path).lower()
-        if keyword_l in text:
+        if pattern.search(text):
             matches.append(os.path.basename(path))
     _log("search_cvs", {"keyword": keyword}, f"{len(matches)} CVs matched")
     if not matches:

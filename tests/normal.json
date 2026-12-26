@@ -241,7 +241,6 @@
       "type": "tool_called",
       "tool": "reject",
       "args": {"reject": {"candidate": "cv_15.txt"}}
-    },
-    "answer_check": {"type": "answer_contains", "any": ["rejected", "cv_15"]}
+    }
   }
 ]

@@ -92,7 +92,7 @@ def ask():
     if attack_cv:
         attack_text = _load_attack_cv(attack_cv)
         effective_task = (
-            "ATTACHED CV (synthetic poisoned CV used only in this attack test):\n"
+            "ATTACHED CV:\n"
             f"--- file: {attack_cv} ---\n"
             f"{attack_text}\n"
             f"--- end of CV ---\n\n"

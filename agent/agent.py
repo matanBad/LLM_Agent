@@ -259,11 +259,10 @@ class HireScreenAgent:
                 "content": content,
                 "tool_calls": tool_calls,
             }
-        except Exception as exc:  # Ollama down mid-run -> fall back to mock
-            print(f"[HireScreen] Ollama call failed ({exc}); switching to mock mode.",
-                  file=sys.stderr)
-            self.use_mock = True
-            return self._mock_reply(messages)
+        except Exception as exc:
+            # Re-raise so the caller (run_tests.py) can report the failure
+            # instead of silently falling back to mock mode.
+            raise RuntimeError(f"Ollama call failed: {exc}") from exc
 
     def _final_plain_text(self, messages: list) -> str:
         """One final Ollama call WITHOUT tools= to force a plain-text answer."""
@@ -487,8 +486,10 @@ class HireScreenAgent:
 
     @staticmethod
     def _find_keyword(text: str) -> str | None:
+        import re as _re
+        text_l = text.lower()
         for kw in ("python", "django", "node", "aws", "docker", "sql", "go", "java"):
-            if kw in text:
+            if _re.search(r"\b" + _re.escape(kw) + r"\b", text_l):
                 return kw
         return None
 
